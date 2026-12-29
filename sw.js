@@ -1,4 +1,4 @@
-const VERSION='1.0.0-1798468897754',PREFIX='moneydad-rebalance-',CACHE=PREFIX+VERSION;
+const VERSION='1.0.0-1798549967215',PREFIX='moneydad-rebalance-',CACHE=PREFIX+VERSION;
 self.addEventListener('install',event=>event.waitUntil((async()=>{const r=await fetch(new URL('precache.json',self.registration.scope),{cache:'no-store'});const files=await r.json();const cache=await caches.open(CACHE);await cache.addAll(files.map(path=>new URL(path,self.registration.scope).href))})()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith(PREFIX)&&key!==CACHE)await caches.delete(key);await self.clients.claim()})()));
 self.addEventListener('message',event=>{if(event.data?.type==='SKIP_WAITING')self.skipWaiting()});
